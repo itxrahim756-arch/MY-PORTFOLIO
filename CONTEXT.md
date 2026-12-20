@@ -128,3 +128,12 @@ Always announce "Using [skill] to [purpose]" when invoking a skill. Never ration
 - Local HTTP smoke checks: `/`, `/src/main.js`, `/src/components/supabase.js`, and `/src/styles/main.css` returned 200. `/api/config` returned 200 and the URL host and publishable-key prefix matched without exposing values. POST `/api/config` returned 405.
 - No test/spec files, browser automation, Supabase CLI, or psql tool are present; `npm run` has only start/dev scripts.
 - Outbound Supabase Auth and REST probes failed with `WebException` before receiving HTTP responses. The Supabase project, SQL migration, and real auth/contact flows remain unverified in this environment.- Owner confirmed `supabase/schema.sql` ran successfully in the Supabase SQL Editor (2026-12-20). Database setup is therefore reported complete; this environment still could not run live API/auth tests due blocked outbound access.
+
+## Vercel deployment fix (2026-12-20)
+
+- Screenshot showed a Ready deployment whose page preview was Not Found. Local project had root `index.html` and `server.js` but no Vercel build configuration; Vercel needs a static output directory and its own function entry for `/api/config`.
+- Added `scripts/build.js`, `npm run build`, `vercel.json` (Other framework, build to `dist`), and `api/config.js` for Vercel Functions. `dist` copies only the static HTML and `src` tree; local `.env` is not included.
+- Documented Vercel environment variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `OPENROUTER_API_KEY` for chatbot use. Vercel must be redeployed after env/config changes.
+- `cmd /c npm run build` passed. Vercel config parsed; generated `dist/index.html` and Supabase module exist and `.env` is absent. Function handler checks returned GET 200, POST 405, no-store, and only required config keys.
+- Vercel CLI/cloud deploy was not available, so the fix has not yet been verified on the user's assigned domain. User must push these changes to the linked `main` branch or redeploy in Vercel; if 404 remains, inspect Root Directory and build logs.- The Supabase Auth allowlist currently confirmed by the owner is `http://localhost:3000`; the current deployed Vercel domain must also be added there because auth callbacks use the browser origin.
+- Owner screenshot confirms Vercel Root Directory is `./` (2026-12-20), matching this repository root; do not change it.
