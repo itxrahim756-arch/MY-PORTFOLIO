@@ -1,0 +1,16 @@
+{
+  "name": "muhammad-rahim-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Muhammad Rahim with an OpenRouter-powered AI chatbot assistant.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@openrouter/sdk": "^1.5.264"
+  }
+}
