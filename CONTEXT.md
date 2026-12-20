@@ -102,5 +102,29 @@ Always announce "Using [skill] to [purpose]" when invoking a skill. Never ration
 - Codex CLI commands in this environment need `$env:CODEX_HOME='C:\Users\dell\.codex'` because the sandbox shell reports that it cannot resolve the home directory automatically.
 - Read-only CLI listing produced access-denied warnings while cleaning temporary arg0 paths and could not reach the remote plugin catalog; rely on the local installed-plugin record for the local plugin state, not remote marketplace availability.
 - Do not repeat the earlier overstatement: say “installed and enabled in local Codex CLI configuration” when that is what was verified. Say “visible in the official app plugin settings” only after confirming it in that UI.
+- On this date, added missing project-local `AGENTS.md` and/or `CONTEXT.md` files to the past project folders inventoried in this document. Existing agent/context files were preserved. The `my project` AGENTS.md is lowercase (`agents.md`) and was left intact; project I's Next.js AGENTS.md and Default Project's CONTEXT.md were also preserved.
+- For future projects, create project-specific `AGENTS.md` and `CONTEXT.md` at the project root at the start of work, then maintain them as durable notes. Never copy credentials or whole chat transcripts into either file.
 
-*End of CONTEXT.md. Keep this file as a durable project context log; do not store credentials or full chat transcripts here.*
+## Project A update — Supabase authentication and contact messages (2026-12-20)
+
+- Added email/password sign-up, sign-in, sign-out, password reset, recovery password update, and persistent sessions using the Supabase browser client.
+- Contact form now writes to `public.contact_messages`, with an optional authenticated user ID. Public inserts are permitted; public reads are blocked by RLS and SQL grants.
+- `server.js` serves `/api/config` containing only `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Configure these in ignored `.env`; never set a service-role key in this app.
+- Run `supabase/schema.sql` in the Supabase SQL Editor and allow local/deployed redirect URLs in Supabase Auth. Full steps are in `SUPABASE_SETUP.md`.
+- The browser SDK is pinned to `@supabase/supabase-js` 2.120.1 from jsDelivr; deployment requires access to that host.
+- No live Supabase credentials were present, so hosted authentication and database insertion remain unverified until configured.
+- Do not assume SQL or hosted project setup was applied just because local files exist. Recheck project URL, Auth redirect allowlist, SQL policies, and live behavior after configuration.
+
+## Project A connection update (2026-12-20)
+
+- Added the supplied Supabase project URL and publishable key to the ignored local `.env` only; values are intentionally not recorded in this context file.
+- Verified `.env` remains ignored and `/api/config` returned HTTP 200 with the expected project host and a publishable-key-shaped value. No values were printed.
+- Tried the Supabase Auth settings and contact table endpoints. Outbound requests were blocked in this environment (`WebException` without an HTTP response), so live project access and table existence are not verified.
+- The contact table and RLS still need to be applied in Supabase SQL Editor using `supabase/schema.sql`. No service-role key or database password is needed in the app.- Owner confirmed `http://localhost:3000` is already in Supabase Auth redirect URL allowlist (2026-12-20). Do not ask them to add it again.
+
+## Supabase verification run (2026-12-20)
+
+- `node --check` passed for `server.js`, `src/main.js`, and `src/components/supabase.js`; `git diff --check` passed (Git only reported existing line-ending normalization notices).
+- Local HTTP smoke checks: `/`, `/src/main.js`, `/src/components/supabase.js`, and `/src/styles/main.css` returned 200. `/api/config` returned 200 and the URL host and publishable-key prefix matched without exposing values. POST `/api/config` returned 405.
+- No test/spec files, browser automation, Supabase CLI, or psql tool are present; `npm run` has only start/dev scripts.
+- Outbound Supabase Auth and REST probes failed with `WebException` before receiving HTTP responses. The Supabase project, SQL migration, and real auth/contact flows remain unverified in this environment.- Owner confirmed `supabase/schema.sql` ran successfully in the Supabase SQL Editor (2026-12-20). Database setup is therefore reported complete; this environment still could not run live API/auth tests due blocked outbound access.

@@ -1,5 +1,6 @@
 import { profile } from './data/profile.js';
 import { initChatbot } from './components/chatbot.js';
+import { initSupabase } from './components/supabase.js';
 
 const ICONS = {
   code: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
@@ -183,40 +184,6 @@ function renderAskAiPrompts() {
   });
 }
 
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  if (!form || !status) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    if (!name || !email || !message) {
-      status.className = 'form-status error';
-      status.textContent = 'Please fill in your name, email, and message.';
-      return;
-    }
-
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!emailOk) {
-      status.className = 'form-status error';
-      status.textContent = 'Please enter a valid email address.';
-      return;
-    }
-
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-
-    status.className = 'form-status success';
-    status.textContent = 'Opening your email app with your message ready to send.';
-    form.reset();
-  });
-}
-
 function initScrollSpy() {
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-links a, .mobile-drawer a');
@@ -252,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('All');
   initProjectFilters();
   renderAskAiPrompts();
-  initContactForm();
+  initSupabase();
   initScrollSpy();
   initFooterYear();
   initChatbot();
